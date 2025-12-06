@@ -1,4 +1,5 @@
 // authController.js
+require('dotenv').config(); // Make sure environment variables are loaded from .env file
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../database.js').db;
@@ -33,14 +34,17 @@ const getUserByEmail = (email) => {
     });
 };
 
-// Compare password hash (async version)
+// Compare password hash
 const comparePassword = (password, hashedPassword) => {
-    return bcrypt.compare(password, hashedPassword);
+    return bcrypt.compareSync(password, hashedPassword);
 };
 
 // Generate JWT token
 const generateToken = (id, role) => {
-    return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+    return jwt.sign({ id, role }, process.env.JWT_SECRET, {
+        expiresIn: process.env.JWT_EXPIRES_IN // Ensure JWT_EXPIRES_IN is set in .env
+    });
 };
 
+// Export functions for use in auth.js
 module.exports = { createUser, getUserByEmail, comparePassword, generateToken };
