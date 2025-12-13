@@ -4,7 +4,7 @@ const {
     createBooking,
     cancelBooking,
     getBookingById,
-    getAllBookings   // ✅ ADD THIS
+    getAllBookings   
 } = require('../controllers/bookingController');
 
 const router = express.Router();

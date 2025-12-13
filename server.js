@@ -1,8 +1,8 @@
 // server.js
 const app = require(__dirname + '/index');  // Use absolute path to ensure it's resolving correctly
-console.log('Test success!');  // Check if this prints
+console.log('Test success!');  
 
-const db = require('./database.js').db;  // Import the database connection
+const db = require('./database.js').db;  
 const PORT = process.env.PORT || 3000;  // Set the port (default to 3000)
 
 // Test database connection
@@ -14,7 +14,7 @@ db.get("SELECT 1", (err, row) => {
     }
 });
 
-// Global error handler for catching unexpected errors
+//  error handler for catching unexpected errors
 app.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).json({ message: 'Something went wrong!', error: err.message });

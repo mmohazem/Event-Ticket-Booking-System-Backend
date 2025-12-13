@@ -1,5 +1,5 @@
 // authController.js
-require('dotenv').config(); // Make sure environment variables are loaded from .env file
+require('dotenv').config(); 
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../database.js').db;
