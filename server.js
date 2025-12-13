@@ -1,26 +1,47 @@
 // server.js
-const app = require(__dirname + '/index');  // Use absolute path to ensure it's resolving correctly
-console.log('Test success!');  
+const path = require("path");
+const express = require("express");
+const cookieParser = require("cookie-parser");
 
-const db = require('./database.js').db;  
-const PORT = process.env.PORT || 3000;  // Set the port (default to 3000)
+const app = require(__dirname + "/index");
+const db = require("./database.js").db;
 
-// Test database connection
-db.get("SELECT 1", (err, row) => {
-    if (err) {
-        console.error("Error connecting to the database:", err.message);
-    } else {
-        console.log("Database is connected!");
-    }
+const PORT = process.env.PORT || 3000;
+
+// --------------------
+// Middleware
+// --------------------
+app.use(express.json());
+app.use(cookieParser());
+
+// Serve frontend files
+app.use(express.static(path.join(__dirname, "Public")));
+
+// --------------------
+// Database test
+// --------------------
+db.get("SELECT 1", (err) => {
+  if (err) {
+    console.error("Database connection failed:", err.message);
+  } else {
+    console.log("Database connected successfully");
+  }
 });
 
-//  error handler for catching unexpected errors
+// --------------------
+// Global error handler
+// --------------------
 app.use((err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).json({ message: 'Something went wrong!', error: err.message });
+  console.error(err.stack);
+  res.status(500).json({
+    message: "Something went wrong",
+    error: err.message
+  });
 });
 
-// Start the server
+// --------------------
+// Start server
+// --------------------
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });
