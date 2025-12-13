@@ -29,7 +29,7 @@ const cancelBooking = (bookingId) => {
     });
 };
 
-// Get booking details by booking ID
+// Get booking by ID
 const getBookingById = (bookingId) => {
     return new Promise((resolve, reject) => {
         const query = `SELECT * FROM bookings WHERE id = ?`;
@@ -45,5 +45,41 @@ const getBookingById = (bookingId) => {
     });
 };
 
-module.exports = { createBooking, cancelBooking, getBookingById };
+// Get all bookings
+const getAllBookings = () => {
+    return new Promise((resolve, reject) => {
+        const query = `SELECT * FROM bookings`;
+        db.all(query, [], (err, rows) => {
+            if (err) {
+                reject({ message: 'Error fetching bookings', error: err.message });
+            } else {
+                resolve(rows);
+            }
+        });
+    });
+};
 
+// ✅ ADMIN: Get all bookings for ONE event
+const getBookingsByEventId = (eventId) => {
+    return new Promise((resolve, reject) => {
+        const query = `SELECT * FROM bookings WHERE event_id = ?`;
+        db.all(query, [eventId], (err, rows) => {
+            if (err) {
+                reject({ message: 'Error fetching event bookings', error: err.message });
+            } else {
+                resolve({
+                    message: 'Bookings retrieved successfully',
+                    bookings: rows
+                });
+            }
+        });
+    });
+};
+
+module.exports = {
+    createBooking,
+    cancelBooking,
+    getBookingById,
+    getAllBookings,
+    getBookingsByEventId
+};

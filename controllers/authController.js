@@ -25,14 +25,13 @@ const getUserByEmail = (email) => {
         db.get(query, [email], (err, user) => {
             if (err) {
                 reject({ message: 'Error fetching user', error: err.message });
-            } else if (!user) {
-                reject({ message: 'User not found' });
             } else {
-                resolve(user);
+                resolve(user || null); // return null if not found
             }
         });
     });
 };
+
 
 // Compare password hash
 const comparePassword = (password, hashedPassword) => {

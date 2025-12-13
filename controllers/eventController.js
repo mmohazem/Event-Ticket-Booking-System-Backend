@@ -1,7 +1,7 @@
 // eventController.js
 const db = require('../database.js').db;
 
-// Get all events
+// Get all events (WITH success message)
 const getAllEvents = () => {
     return new Promise((resolve, reject) => {
         const query = `SELECT * FROM events`;
@@ -9,7 +9,10 @@ const getAllEvents = () => {
             if (err) {
                 reject({ message: 'Error fetching events', error: err.message });
             } else {
-                resolve(rows);
+                resolve({
+                    message: 'Events retrieved successfully',
+                    events: rows
+                });
             }
         });
     });
@@ -39,11 +42,52 @@ const createEvent = (name, date, location, totalTickets) => {
             if (err) {
                 reject({ message: 'Error creating event', error: err.message });
             } else {
-                resolve({ message: 'Event created successfully', eventId: this.lastID });
+                resolve({
+                    message: 'Event created successfully',
+                    eventId: this.lastID
+                });
             }
         });
     });
 };
 
-module.exports = { getAllEvents, getEventById, createEvent };
+// ✅ ADMIN: Update event
+const updateEvent = (id, name, date, location, totalTickets) => {
+    return new Promise((resolve, reject) => {
+        const query = `
+            UPDATE events
+            SET name = ?, date = ?, location = ?, totalTickets = ?
+            WHERE id = ?
+        `;
+        db.run(query, [name, date, location, totalTickets, id], function (err) {
+            if (err) {
+                reject({ message: 'Error updating event', error: err.message });
+            } else {
+                resolve({ message: 'Event updated successfully' });
+            }
+        });
+    });
+};
+
+// ✅ ADMIN: Delete event
+const deleteEvent = (id) => {
+    return new Promise((resolve, reject) => {
+        const query = `DELETE FROM events WHERE id = ?`;
+        db.run(query, [id], function (err) {
+            if (err) {
+                reject({ message: 'Error deleting event', error: err.message });
+            } else {
+                resolve({ message: 'Event deleted successfully' });
+            }
+        });
+    });
+};
+
+module.exports = {
+    getAllEvents,
+    getEventById,
+    createEvent,
+    updateEvent,   
+    deleteEvent    
+};
 

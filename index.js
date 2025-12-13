@@ -2,18 +2,18 @@
 const express = require('express');
 const app = express();
 
-// Middleware to parse incoming JSON requests
 app.use(express.json());
 
-// Import routes
+// Routes
 const authRoutes = require('./routes/auth');
 const eventRoutes = require('./routes/events');
 const bookingRoutes = require('./routes/bookings');
+const adminBookingRoutes = require('./routes/adminBookings'); // ✅ ADD THIS
 
 // Use routes
-app.use('/api/auth', authRoutes);   // Authentication routes
-app.use('/api/events', eventRoutes); // Event-related routes
-app.use('/api/bookings', bookingRoutes); // Booking-related routes
+app.use('/api/auth', authRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/admin', adminBookingRoutes); // ✅ ADD THIS
 
-module.exports = app;  // Export the app for use in server.js
-
+module.exports = app;
