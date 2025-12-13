@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Booking</title>
+    <meta charset="UTF-8">
+    <title>Confirm Booking</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Book Tickets</h2>
+<div class="center-page">
+    <div class="card">
+        <h2>Confirm Your Booking</h2>
+        <p>You are about to book tickets for this event.</p>
 
-<label>Number of tickets:</label>
-<input id="tickets" type="number" min="1" value="1">
+        <button class="primary-btn" onclick="book()">Confirm Booking</button>
 
-<button onclick="book()">Confirm Booking</button>
+        <a href="events.html" class="link-btn">Cancel & Go Back</a>
+    </div>
+</div>
 
 <script src="booking.js"></script>
 </body>
 </html>
-    

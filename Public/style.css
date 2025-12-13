@@ -2,9 +2,177 @@ body {
     font-family: Arial, sans-serif;
     background: #f4f6f8;
     margin: 0;
-    padding: 0;
 }
 
+/* ---------- AUTH (LOGIN & SIGNUP) ---------- */
+.auth-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.auth-card h2 {
+    margin-bottom: 10px;
+}
+
+.auth-subtext {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #d1d5db;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    background: #1d4ed8;
+}
+
+.auth-footer {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* ---------- GENERIC CENTER CARD ---------- */
+.center-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    width: 420px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.primary-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.link-btn {
+    display: block;
+    margin-top: 15px;
+    color: #6b7280;
+    text-decoration: none;
+}
+
+/* ---------- RECEIPT ---------- */
+.receipt-card p {
+    margin: 8px 0;
+}
+
+.success-text {
+    color: #16a34a;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ---------- EVENTS (RESTORED & FIXED) ---------- */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+.event-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.event-content {
+    padding: 16px;
+}
+
+.event-content h3 {
+    margin: 0 0 8px;
+}
+
+.event-content p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.event-content strong {
+    color: #111827;
+}
+
+.event-content button {
+    margin-top: 12px;
+    background: #2563eb;
+    border: none;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.event-content button:hover {
+    background: #1d4ed8;
+}
+
+/* ---------- ADMIN ---------- */
 .top-bar {
     background: #111827;
     color: white;
@@ -27,49 +195,16 @@ body {
     background: #dc2626;
 }
 
-.events-grid {
+.admin-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 25px;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
     padding: 30px;
 }
 
-.event-card {
+.admin-section {
     background: white;
+    padding: 20px;
     border-radius: 10px;
-    overflow: hidden;
     box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-    transition: transform 0.2s;
-}
-
-.event-card:hover {
-    transform: translateY(-5px);
-}
-
-.event-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-.event-content {
-    padding: 15px;
-}
-
-.event-content h3 {
-    margin-top: 0;
-}
-
-.event-content button {
-    background: #2563eb;
-    border: none;
-    color: white;
-    padding: 10px;
-    width: 100%;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.event-content button:hover {
-    background: #1d4ed8;
 }

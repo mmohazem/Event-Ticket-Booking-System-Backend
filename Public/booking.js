@@ -11,9 +11,6 @@ function book() {
         return;
     }
 
-    // simple fake seat id (since you don’t have seats table)
-    const seatId = Math.floor(Math.random() * 1000) + 1;
-
     fetch("/api/bookings", {
         method: "POST",
         headers: {
@@ -21,8 +18,7 @@ function book() {
         },
         body: JSON.stringify({
             userId,
-            eventId,
-            seatId
+            eventId
         })
     })
     .then(res => {
@@ -31,9 +27,9 @@ function book() {
         }
         return res.json();
     })
-    .then(() => {
-        alert("Booking successful");
-        window.location.href = "events.html";
+    .then(data => {
+        // ✅ redirect to receipt page with bookingId
+        window.location.href = `receipt.html?bookingId=${data.bookingId}`;
     })
     .catch(err => {
         console.error(err);

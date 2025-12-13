@@ -1,85 +1,77 @@
-// bookingController.js
-const db = require('../database.js').db;
+// controllers/bookingController.js
+const db = require("../database.js").db;
 
+// ----------------------------
 // Create booking
-const createBooking = (userId, eventId, seatId) => {
+// ----------------------------
+const createBooking = (userId, eventId) => {
     return new Promise((resolve, reject) => {
-        const query = `INSERT INTO bookings (user_id, event_id, seat_id) VALUES (?, ?, ?)`;
-        db.run(query, [userId, eventId, seatId], function (err) {
-            if (err) {
-                reject({ message: 'Error creating booking', error: err.message });
-            } else {
-                resolve({ message: 'Booking created successfully', bookingId: this.lastID });
-            }
-        });
-    });
-};
+        const query = `
+            INSERT INTO bookings (user_id, event_id)
+            VALUES (?, ?)
+        `;
 
-// Cancel booking
-const cancelBooking = (bookingId) => {
-    return new Promise((resolve, reject) => {
-        const query = `DELETE FROM bookings WHERE id = ?`;
-        db.run(query, [bookingId], function (err) {
+        db.run(query, [userId, eventId], function (err) {
             if (err) {
-                reject({ message: 'Error canceling booking', error: err.message });
-            } else {
-                resolve({ message: 'Booking canceled successfully' });
-            }
-        });
-    });
-};
-
-// Get booking by ID
-const getBookingById = (bookingId) => {
-    return new Promise((resolve, reject) => {
-        const query = `SELECT * FROM bookings WHERE id = ?`;
-        db.get(query, [bookingId], (err, row) => {
-            if (err) {
-                reject({ message: 'Error fetching booking', error: err.message });
-            } else if (!row) {
-                reject({ message: 'Booking not found' });
-            } else {
-                resolve(row);
-            }
-        });
-    });
-};
-
-// Get all bookings
-const getAllBookings = () => {
-    return new Promise((resolve, reject) => {
-        const query = `SELECT * FROM bookings`;
-        db.all(query, [], (err, rows) => {
-            if (err) {
-                reject({ message: 'Error fetching bookings', error: err.message });
-            } else {
-                resolve(rows);
-            }
-        });
-    });
-};
-
-// ✅ ADMIN: Get all bookings for ONE event
-const getBookingsByEventId = (eventId) => {
-    return new Promise((resolve, reject) => {
-        const query = `SELECT * FROM bookings WHERE event_id = ?`;
-        db.all(query, [eventId], (err, rows) => {
-            if (err) {
-                reject({ message: 'Error fetching event bookings', error: err.message });
+                reject({ message: "Booking failed", error: err.message });
             } else {
                 resolve({
-                    message: 'Bookings retrieved successfully',
-                    bookings: rows
+                    message: "Booking successful",
+                    bookingId: this.lastID
                 });
             }
         });
     });
 };
 
+// ----------------------------
+// Get booking receipt by ID
+// ----------------------------
+const getBookingReceipt = (bookingId) => {
+    return new Promise((resolve, reject) => {
+        const query = `
+            SELECT 
+                bookings.id AS bookingId,
+                events.name,
+                events.location,
+                events.date
+            FROM bookings
+            JOIN events ON bookings.event_id = events.id
+            WHERE bookings.id = ?
+        `;
+
+        db.get(query, [bookingId], (err, row) => {
+            if (err) reject({ message: "Failed to fetch receipt" });
+            else if (!row) reject({ message: "Booking not found" });
+            else resolve(row);
+        });
+    });
+};
+
+// ----------------------------
+// ADMIN: Get bookings for event
+// ----------------------------
+const getBookingsByEventId = (eventId) => {
+    return new Promise((resolve, reject) => {
+        const query = `
+            SELECT 
+                bookings.id,
+                bookings.user_id,
+                events.name AS event_name
+            FROM bookings
+            JOIN events ON bookings.event_id = events.id
+            WHERE bookings.event_id = ?
+        `;
+
+        db.all(query, [eventId], (err, rows) => {
+            if (err) reject({ message: "Failed to fetch bookings" });
+            else resolve({ bookings: rows });
+        });
+    });
+};
+
 module.exports = {
     createBooking,
-    cancelBooking,
-    getBookingById,
-    getAllBookings,
+    getBookingReceipt,
     getBookingsByEventId
 };

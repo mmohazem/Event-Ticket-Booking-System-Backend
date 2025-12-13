@@ -7,23 +7,23 @@
 </head>
 <body>
 
-<h2>Login</h2>
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="auth-subtext">Login to book your next event</p>
 
-<input id="email" type="email" placeholder="Email" required>
-<br><br>
+        <input id="email" type="email" placeholder="Email" required>
+        <input id="password" type="password" placeholder="Password" required>
 
-<input id="password" type="password" placeholder="Password" required>
-<br><br>
+        <button onclick="login()">Login</button>
 
-<button type="button" onclick="login()">Login</button>
+        <p class="auth-footer">
+            Don’t have an account?
+            <a href="signup.html">Create one</a>
+        </p>
+    </div>
+</div>
 
-<p>
-    Don't have an account?
-    <a href="signup.html">Signup</a>
-</p>
-
-<!-- IMPORTANT: auth.js must be loaded AFTER elements exist -->
 <script src="auth.js"></script>
-
 </body>
 </html>

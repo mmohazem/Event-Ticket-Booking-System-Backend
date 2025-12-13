@@ -8,19 +8,22 @@
 </head>
 <body>
 
-<h2>Admin Panel – Manage Events</h2>
+<div class="top-bar">
+    <h2>Admin Dashboard</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
 
-<button onclick="logout()">Logout</button>
+<div class="admin-container">
+    <div class="admin-section">
+        <h3>All Events</h3>
+        <div id="events"></div>
+    </div>
 
-<hr>
-
-<h3>All Events</h3>
-<div id="events"></div>
-
-<hr>
-
-<h3>Event Bookings</h3>
-<div id="bookings"></div>
+    <div class="admin-section">
+        <h3>Event Bookings</h3>
+        <div id="bookings"></div>
+    </div>
+</div>
 
 </body>
 </html>
