@@ -48,9 +48,7 @@ const getBookingReceipt = (bookingId) => {
     });
 };
 
-// ----------------------------
-// ADMIN: Get bookings for event
-// ----------------------------
+
 const getBookingsByEventId = (eventId) => {
     return new Promise((resolve, reject) => {
         const query = `

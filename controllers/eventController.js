@@ -51,7 +51,7 @@ const createEvent = (name, date, location, totalTickets) => {
     });
 };
 
-// ✅ ADMIN: Update event
+
 const updateEvent = (id, name, date, location, totalTickets) => {
     return new Promise((resolve, reject) => {
         const query = `
@@ -69,7 +69,7 @@ const updateEvent = (id, name, date, location, totalTickets) => {
     });
 };
 
-// ✅ ADMIN: Delete event
+
 const deleteEvent = (id) => {
     return new Promise((resolve, reject) => {
         const query = `DELETE FROM events WHERE id = ?`;

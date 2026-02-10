@@ -40,11 +40,11 @@ const getUserByEmail = (email) => {
 };
 
 // --------------------
-// Generate JWT (✅ FIXED)
+// Generate JWT (payload = { userId, role })
 // --------------------
 const generateToken = (userId, role) => {
   return jwt.sign(
-    { id: userId, role: role || "user" },
+    { userId: userId, role: role || "user" },
     process.env.JWT_SECRET,
     { expiresIn: "1h" }
   );

@@ -42,7 +42,7 @@ router.post('/', async (req, res) => {
     }
 });
 
-// ✅ ADMIN: Edit event
+// ADMIN: Edit event
 router.put('/:id', async (req, res) => {
     const { id } = req.params;
     const { name, date, location, totalTickets } = req.body;
@@ -55,7 +55,7 @@ router.put('/:id', async (req, res) => {
     }
 });
 
-// ✅ ADMIN: Delete event
+// ADMIN: Delete event
 router.delete('/:id', async (req, res) => {
     const { id } = req.params;
 

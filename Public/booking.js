@@ -28,7 +28,7 @@ function book() {
         return res.json();
     })
     .then(data => {
-        // ✅ redirect to receipt page with bookingId
+        
         window.location.href = `receipt.html?bookingId=${data.bookingId}`;
     })
     .catch(err => {
