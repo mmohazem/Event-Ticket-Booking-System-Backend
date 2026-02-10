@@ -16,7 +16,7 @@ const ADMIN_PASSWORD = "mohazemtheadmin123";
 const ADMIN_USERNAME = "Admin";
 
 // =======================
-// AUTO-SEED ADMIN (SAFE)
+// AUTO-SEED ADMIN USER
 // =======================
 (function ensureAdminUserExists() {
   db.get("SELECT id FROM users WHERE email = ?", [ADMIN_EMAIL], (err, row) => {
@@ -104,7 +104,7 @@ router.post("/login", async (req, res) => {
 });
 
 // =======================
-// GET ME (FIXED)
+// GET ME (TOKEN REQUIRED)
 // =======================
 router.get("/me", verifyToken, (req, res) => {
   // payload is { userId, role }
@@ -117,7 +117,7 @@ router.get("/me", verifyToken, (req, res) => {
       if (err) return res.status(500).json({ message: "DB error" });
       if (!user) return res.status(404).json({ message: "User not found" });
 
-      // ✅ compute role here too
+        // force admin role by email 
       const role = user.email === ADMIN_EMAIL ? "admin" : "user";
 
       res.json({

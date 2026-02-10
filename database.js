@@ -42,8 +42,8 @@ db.serialize(() => {
         )
     `);
 
-    // 🔧 ONE-TIME DATA FIX (VERY IMPORTANT)
-    // Fix old users that were created before username was handled correctly
+   
+    // Normalize usernames (set to email if null or empty)
     db.run(`
         UPDATE users
         SET username = email
